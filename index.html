@@ -262,7 +262,7 @@ button:disabled{opacity:.4;cursor:not-allowed;}
 <script>
 // ============ PENGATURAN ============
 // Tempel URL Web App Google Apps Script (berakhiran /exec) di sini:
-const API_URL = "https://script.google.com/macros/s/AKfycbyjg12J6QnOVjVJ4a8ME5J0lUFdnN7RMz32Orx2jUPygLlhYq2X0MBOkUqmFSSmRL9a/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbxiCaBxZ7vfv563kUJ3jU2UJTq6Xzm3fjLvjs3pnVgB_lONb9sVUJDOxEEQqwbLtZK9/exec";
 // ====================================
 
 const COOLDOWN_MS=3000;
@@ -485,7 +485,7 @@ $('undoBtn').addEventListener('click',async()=>{
 });
 
 /* ---------- Ketuk BIB ---------- */
-const ERR={terlalu_besar:'Gambar header terlalu besar.',bukan_gambar:'File bukan gambar.',belum_mulai:'Race belum dimulai.',bib_tidak_ada:'BIB tidak ditemukan.',sudah_finish:'Peserta sudah finish.',cooldown:'Tunggu 3 detik (anti-dobel).'};
+const ERR={aksi_tidak_dikenal:'Server belum diperbarui: tempel Code.gs terbaru di Apps Script lalu Deploy → New version.',bad_request:'Data gagal terkirim ke server. Coba lagi.',terlalu_besar:'Gambar header terlalu besar.',bukan_gambar:'File bukan gambar.',belum_mulai:'Race belum dimulai.',bib_tidak_ada:'BIB tidak ditemukan.',sudah_finish:'Peserta sudah finish.',cooldown:'Tunggu 3 detik (anti-dobel).'};
 $('grid').addEventListener('click',async e=>{
   const el=e.target.closest('.bib'); if(!el) return;
   const bib=el.dataset.bib, a=lapsByBib[bib]||[];
@@ -603,7 +603,7 @@ $('hdrSave').addEventListener('click',async()=>{
   try{
     const j=await write({action:'setHeader',img:pendingHeader});
     if(j.ok){ pendingHeader=null; $('hdrFile').value=''; $('hdrStat').textContent='Header tersimpan. HP lain memakai header baru dalam beberapa detik.'; toast('Header disimpan.'); }
-    else{ $('hdrStat').textContent=ERR[j.err]||'Gagal menyimpan header.'; $('hdrSave').disabled=false; }
+    else{ $('hdrStat').textContent=ERR[j.err]||('Gagal menyimpan header (kode: '+(j.err||'tidak diketahui')+').'); $('hdrSave').disabled=false; }
   }catch(e){ $('hdrStat').textContent='Gagal menyimpan — cek koneksi.'; $('hdrSave').disabled=false; }
 });
 $('hdrReset').addEventListener('click',async()=>{
